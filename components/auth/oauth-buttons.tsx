@@ -3,8 +3,10 @@
 import { Button } from '@/components/ui/button'
 import { createClient } from '@/lib/supabase/client'
 
+const supabaseClient = createClient()
+
 export function OAuthButtons() {
-  const supabase = createClient()
+  const supabase = supabaseClient
 
   async function signInWith(provider: 'google' | 'github') {
     await supabase.auth.signInWithOAuth({

@@ -8,10 +8,12 @@ import { Moon, Sun } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import type { User } from '@supabase/supabase-js'
 
+const supabaseClient = createClient()
+
 export function Header({ user }: { user: User }) {
   const { theme, setTheme } = useTheme()
   const router = useRouter()
-  const supabase = createClient()
+  const supabase = supabaseClient
 
   async function handleLogout() {
     await supabase.auth.signOut()
