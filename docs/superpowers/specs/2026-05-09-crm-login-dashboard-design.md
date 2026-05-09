@@ -27,7 +27,7 @@ Sistema de autenticação com três métodos de login (Google, GitHub, email/sen
 ## Arquitetura
 
 - **Supabase Auth** gerencia os três métodos: Google OAuth, GitHub OAuth e email/senha. Sessões armazenadas em cookies seguros via `@supabase/ssr`.
-- **Middleware Next.js** verifica a sessão em toda requisição e redireciona para `/login` se não houver sessão ativa.
+- **Middleware Next.js** verifica a sessão em toda requisição: redireciona `/` e rotas protegidas para `/login` se não houver sessão ativa, ou para `/dashboard` se já autenticado acessando `/` ou `/login`.
 - **Tela de Login** (`/login`) — página pública com formulário email/senha e botões OAuth.
 - **Dashboard** (`/dashboard`) — página protegida com header, cards de métricas e gráfico.
 - **Callback OAuth** (`/auth/callback`) — rota de retorno usada pelo Supabase após autenticação social.
@@ -38,9 +38,10 @@ Sistema de autenticação com três métodos de login (Google, GitHub, email/sen
 
 | Rota | Tipo | Descrição |
 |------|------|-----------|
+| `/` | Pública | Redireciona para `/dashboard` (autenticado) ou `/login` (não autenticado) |
 | `/login` | Pública | Formulário email/senha + botões Google e GitHub |
 | `/dashboard` | Protegida | Dashboard com métricas e gráfico |
-| `/auth/callback` | Pública | Callback OAuth do Supabase |
+| `/auth/callback` | Pública | Route Handler (`route.ts`) — processa o retorno OAuth do Supabase |
 
 ---
 
@@ -88,7 +89,7 @@ O gráfico exibirá dados mensais fictícios (últimos 6 meses).
 | Cenário | Comportamento |
 |---------|--------------|
 | Credenciais inválidas | Mensagem inline no formulário: "Email ou senha incorretos" |
-| Falha OAuth | Mensagem na tela de login: "Não foi possível autenticar" |
+| Falha OAuth | `/auth/callback` redireciona para `/login?error=oauth_failed` → mensagem exibida inline na tela de login |
 | Sessão expirada | Middleware redireciona automaticamente para `/login` |
 
 ---
