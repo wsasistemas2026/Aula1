@@ -33,8 +33,10 @@ export function Chart() {
             <XAxis dataKey="mes" className="text-xs" />
             <YAxis className="text-xs" />
             <Tooltip
-              formatter={(value: number) =>
-                `R$ ${value.toLocaleString('pt-BR')}`
+              formatter={(value) =>
+                typeof value === 'number'
+                  ? `R$ ${value.toLocaleString('pt-BR')}`
+                  : value
               }
             />
             <Line
