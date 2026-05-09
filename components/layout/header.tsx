@@ -16,9 +16,13 @@ export function Header({ user }: { user: User }) {
   const supabase = supabaseClient
 
   async function handleLogout() {
-    await supabase.auth.signOut()
-    router.push('/login')
+    const { error } = await supabase.auth.signOut()
+    if (error) {
+      console.error('Logout failed:', error)
+      return
+    }
     router.refresh()
+    router.push('/login')
   }
 
   const initials = user.email?.slice(0, 2).toUpperCase() ?? 'U'

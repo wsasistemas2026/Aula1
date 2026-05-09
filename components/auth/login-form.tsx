@@ -7,13 +7,15 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { createClient } from '@/lib/supabase/client'
 
+const supabaseClient = createClient()
+
 export function LoginForm() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const router = useRouter()
-  const supabase = createClient()
+  const supabase = supabaseClient
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -26,8 +28,8 @@ export function LoginForm() {
         setError('Email ou senha incorretos')
         return
       }
-      router.push('/dashboard')
       router.refresh()
+      router.push('/dashboard')
     } finally {
       setLoading(false)
     }

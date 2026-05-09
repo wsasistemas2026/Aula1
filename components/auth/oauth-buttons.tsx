@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { createClient } from '@/lib/supabase/client'
 
@@ -7,14 +8,18 @@ const supabaseClient = createClient()
 
 export function OAuthButtons() {
   const supabase = supabaseClient
+  const [error, setError] = useState<string | null>(null)
 
   async function signInWith(provider: 'google' | 'github') {
-    await supabase.auth.signInWithOAuth({
+    const { error } = await supabase.auth.signInWithOAuth({
       provider,
       options: {
         redirectTo: `${location.origin}/auth/callback`,
       },
     })
+    if (error) {
+      setError('Não foi possível autenticar. Tente novamente.')
+    }
   }
 
   return (
@@ -35,6 +40,7 @@ export function OAuthButtons() {
       >
         Entrar com GitHub
       </Button>
+      {error && <p className="text-sm text-destructive text-center">{error}</p>}
     </div>
   )
 }
